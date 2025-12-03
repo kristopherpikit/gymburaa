@@ -1,0 +1,238 @@
+/* --- ROOT VARIABLES (The Gymbura Palette) --- */
+:root {
+    --bg-page: #F9F9F7;        /* Light Beige Background */
+    --bg-surface: #FFFFFF;     /* White Card/Nav Background */
+    --brand-maroon: #6A3336;   /* Primary Accent Color */
+    --brand-maroon-dark: #55292b; /* Darker Maroon for Hovers */
+    --text-dark: #2C2C2C;      /* Main Headings */
+    --text-muted: #666666;     /* Secondary Text */
+    --border-subtle: #EAEaea;  /* Light Grey Borders */
+}
+
+/* --- GENERAL BODY STYLES --- */
+body {
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    padding-top: 80px; /* Space for fixed navbar */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures footer stays at the bottom */
+}
+
+/* --- NAVIGATION BAR (Matches your Photo) --- */
+.navbar {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    height: 80px; /* Taller, premium feel */
+    padding: 0; /* Spacing handled by flexbox */
+    box-shadow: none; /* Flat design */
+}
+
+/* Brand/Logo Text */
+.navbar-brand {
+    font-weight: 800;
+    color: var(--brand-maroon) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Navigation Links */
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0 15px !important;
+    height: 80px; /* Full height for clickable area */
+    display: flex;
+    align-items: center;
+    position: relative; /* For the underline positioning */
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--brand-maroon) !important;
+}
+
+/* Active Page Styling (The Maroon Underline) */
+.nav-link.active {
+    color: var(--brand-maroon) !important;
+    font-weight: 700;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 24px; /* Adjusts vertical position of line */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--brand-maroon);
+}
+
+/* Logout Button */
+.btn-logout {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-dark);
+    padding: 8px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+    background-color: #f8f8f8;
+    border-color: #ccc;
+    color: var(--brand-maroon);
+}
+
+/* Mobile Toggler */
+.navbar-toggler {
+    border: none;
+    padding: 0;
+}
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* --- LAYOUT & CARDS --- */
+.container {
+    max-width: 1200px;
+    padding: 2rem;
+    margin-top: 1rem;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.text-maroon {
+    color: var(--brand-maroon) !important;
+}
+
+/* Cards (Clean White Look) */
+.card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.card-text {
+    color: var(--text-muted);
+}
+
+/* --- BUTTONS --- */
+.btn-primary, .btn-maroon {
+    background-color: var(--brand-maroon);
+    border-color: var(--brand-maroon);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn-primary:hover, .btn-maroon:hover {
+    background-color: var(--brand-maroon-dark);
+    border-color: var(--brand-maroon-dark);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    background-color: #e2e6ea;
+    color: var(--text-dark);
+}
+
+/* --- FOOTER (New Addition) --- */
+footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    padding: 40px 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+footer h5 {
+    color: var(--brand-maroon);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+footer a {
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+footer a:hover {
+    color: var(--brand-maroon);
+}
+
+/* --- RESPONSIVE MOBILE STYLES --- */
+@media (max-width: 991px) {
+    /* Adjust Navbar for Mobile */
+    .navbar {
+        height: auto;
+        padding: 15px 0;
+    }
+    
+    .navbar-collapse {
+        background: var(--bg-surface);
+        padding: 20px 0;
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 10px;
+    }
+
+    .nav-link {
+        height: auto;
+        padding: 10px 0 !important;
+    }
+
+    /* Remove the underline effect on mobile, use bold color instead */
+    .nav-link.active::after {
+        display: none;
+    }
+
+    .btn-logout {
+        display: inline-block;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    /* Container Adjustments */
+    .container {
+        padding: 1rem;
+    }
+
+    body {
+        padding-top: 70px;
+    }
+}
